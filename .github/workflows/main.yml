@@ -1,0 +1,25 @@
+name: Python CI
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Flake8
+        run: pip install flake8
+
+      - name: Code quality check
+        run: flake8 .
+
+      - name: Run unit test
+        run: python -m unittest -v
